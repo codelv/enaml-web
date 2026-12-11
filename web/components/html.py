@@ -779,6 +779,11 @@ class Section(Tag):
     tag = set_default("section")
 
 
+class Main(Tag):
+    #: Set the tag name
+    tag = set_default("main")
+
+
 class Aside(Tag):
     #: Set the tag name
     tag = set_default("aside")
