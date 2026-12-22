@@ -1,0 +1,1079 @@
+from web.components.api import (
+    A,
+    Body,
+    Br,
+    Button,
+    Div,
+    Footer,
+    H4,
+    H5,
+    H6,
+    Head,
+    Header,
+    Hr,
+    Html,
+    I,
+    Img,
+    Input,
+    Li,
+    Link,
+    Main,
+    Meta,
+    Nav,
+    Option,
+    P,
+    Script,
+    Select,
+    Small,
+    Span,
+    Style,
+    TBody,
+    THead,
+    Table,
+    Td,
+    Th,
+    Title,
+    Tr,
+    Ul,
+)
+
+
+enamldef Page(Html):
+    attrs = {'lang': 'en', 'data-bs-theme': 'light'}
+    Head:
+        Meta:
+            attrs = {'charset': 'UTF-8'}
+        Meta:
+            name = "viewport"
+            content = "width=device-width, initial-scale=1.0"
+        Title:
+            text = "Admin Dashboard"
+        #  Bootstrap 5 CSS
+        Link:
+            href = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+            rel = "stylesheet"
+        #  Bootstrap Icons
+        Link:
+            href = "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+            rel = "stylesheet"
+        Style:
+            text = """:root {
+            --sidebar-width: 260px;
+        }
+
+        /* ---------- Sidebar ---------- */
+        .sidebar {
+            width: var(--sidebar-width);
+            min-height: 100vh;
+            background: #212529;
+            color: #fff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1040;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, .65);
+            border-radius: 0.375rem;
+            padding: 0.65rem 1rem;
+            margin: 0.15rem 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            color: #fff;
+            background: rgba(255, 255, 255, .1);
+        }
+
+        .sidebar .nav-link.active {
+            background: var(--bs-primary);
+        }
+
+        .sidebar-heading {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, .35);
+            padding: 1rem 1.25rem 0.35rem;
+            font-weight: 700;
+        }
+
+        .sidebar-brand {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .sidebar-brand:hover { color: #fff; }
+
+        /* ---------- Main content ---------- */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            background: #f4f6f9;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* ---------- Topbar ---------- */
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid #dee2e6;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        /* ---------- Cards ---------- */
+        .card-stat {
+            border: none;
+            border-left: 4px solid;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card-stat:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, .1) !important;
+        }
+
+        .card-stat .card-body { padding: 1.25rem; }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.5rem;
+            font-size: 1.35rem;
+        }
+
+        /* ---------- Overlay for mobile ---------- */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .5);
+            z-index: 1039;
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 991.98px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.show { transform: translateX(0); }
+            .sidebar-overlay.show { display: block; }
+            .main-content { margin-left: 0; }
+        }
+
+        /* ---------- Table ---------- */
+        .table-avatar img {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* ---------- Scrollbar ---------- */
+        .sidebar .sidebar-scroll {
+            overflow-y: auto;
+            max-height: calc(100vh - 80px);
+        }
+
+        /* ---------- Custom scrollbar ---------- */
+        .sidebar .sidebar-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar .sidebar-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,.2);
+            border-radius: 4px;
+        }"""
+    Body:
+        #  ===== Sidebar Overlay (mobile) =====
+        Div:
+            cls = "sidebar-overlay"
+            id = "sidebarOverlay"
+        #  ===== Sidebar =====
+        Nav:
+            cls = "sidebar"
+            id = "sidebar"
+            #  Brand
+            Div:
+                cls = "d-flex align-items-center p-3"
+                style = "height:70px;"
+                A:
+                    href = "#"
+                    cls = "sidebar-brand text-decoration-none"
+                    I:
+                        cls = "bi bi-grid-1x2-fill me-2"
+                        tail = "AdminPanel"
+                Button:
+                    cls = "btn btn-sm text-white ms-auto d-lg-none"
+                    id = "sidebarClose"
+                    I:
+                        cls = "bi bi-x-lg"
+            Div:
+                cls = "sidebar-scroll"
+                Ul:
+                    cls = "nav flex-column pb-3"
+                    #  Main
+                    Li:
+                        text = "Main"
+                        cls = "sidebar-heading"
+                    Li:
+                        cls = "nav-item"
+                        A:
+                            cls = "nav-link active"
+                            href = "#"
+                            I:
+                                cls = "bi bi-house-door me-2"
+                                tail = "Dashboard"
+                    Li:
+                        cls = "nav-item"
+                        A:
+                            cls = "nav-link"
+                            href = "#"
+                            I:
+                                cls = "bi bi-bar-chart me-2"
+                                tail = "Analytics"
+                    #  Management
+                    Li:
+                        text = "Management"
+                        cls = "sidebar-heading"
+                    Li:
+                        cls = "nav-item"
+                        A:
+                            cls = "nav-link"
+                            href = "#"
+                            I:
+                                cls = "bi bi-people me-2"
+                                tail = "Users"
+                            Span:
+                                text = "24"
+                                cls = "badge bg-primary float-end"
+                    Li:
+                        cls = "nav-item"
+                        A:
+                            cls = "nav-link"
+                            href = "#"
+                            I:
+                                cls = "bi bi-box-seam me-2"
+                                tail = "Products"
+                    Li:
+                        cls = "nav-item"
+                        A:
+                            cls = "nav-link"
+                            href = "#"
+                            I:
+                                cls = "bi bi-receipt me-2"
+                                tail = "Orders"
+                            Span:
+                                text = "12"
+                                cls = "badge bg-success float-end"
+                    Li:
+                        cls = "nav-item"
+                        A:
+                            cls = "nav-link"
+                            href = "#"
+                            I:
+                                cls = "bi bi-chat-dots me-2"
+                                tail = "Messages"
+                            Span:
+                                text = "5"
+                                cls = "badge bg-danger float-end"
+                    #  Settings
+                    Li:
+                        text = "Settings"
+                        cls = "sidebar-heading"
+                    Li:
+                        cls = "nav-item"
+                        A:
+                            cls = "nav-link"
+                            href = "#"
+                            I:
+                                cls = "bi bi-gear me-2"
+                                tail = "Settings"
+                    Li:
+                        cls = "nav-item"
+                        A:
+                            cls = "nav-link"
+                            href = "#"
+                            I:
+                                cls = "bi bi-shield-lock me-2"
+                                tail = "Security"
+                    Li:
+                        cls = "nav-item"
+                        A:
+                            cls = "nav-link"
+                            href = "#"
+                            I:
+                                cls = "bi bi-question-circle me-2"
+                                tail = "Help Center"
+        #  ===== Main Content =====
+        Div:
+            cls = "main-content"
+            #  Top Bar
+            Header:
+                cls = "topbar py-2 px-3"
+                Div:
+                    cls = "d-flex align-items-center justify-content-between"
+                    Div:
+                        cls = "d-flex align-items-center gap-3"
+                        #  Mobile toggle
+                        Button:
+                            cls = "btn btn-link text-dark d-lg-none p-1"
+                            id = "sidebarToggle"
+                            I:
+                                cls = "bi bi-list fs-4"
+                        #  Search
+                        Div:
+                            cls = "d-none d-md-block"
+                            Div:
+                                cls = "input-group input-group-sm"
+                                style = "width:280px;"
+                                Span:
+                                    cls = "input-group-text bg-transparent border-end-0"
+                                    I:
+                                        cls = "bi bi-search"
+                                Input:
+                                    type = "text"
+                                    cls = "form-control border-start-0"
+                                    placeholder = "Search..."
+                    Div:
+                        cls = "d-flex align-items-center gap-2"
+                        #  Notification Dropdown
+                        Div:
+                            cls = "dropdown"
+                            Button:
+                                cls = "btn btn-link text-dark position-relative p-1"
+                                attrs = {'data-bs-toggle': 'dropdown'}
+                                I:
+                                    cls = "bi bi-bell fs-5"
+                                Span:
+                                    text = "3"
+                                    cls = "position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                    style = "font-size:.6rem;"
+                            Div:
+                                cls = "dropdown-menu dropdown-menu-end shadow"
+                                style = "width:320px;"
+                                H6:
+                                    text = "Notifications"
+                                    cls = "dropdown-header"
+                                Div:
+                                    cls = "dropdown-divider"
+                                A:
+                                    cls = "dropdown-item small py-2"
+                                    href = "#"
+                                    I:
+                                        cls = "bi bi-person-plus text-primary me-2"
+                                        tail = "New user registered"
+                                    Br:
+                                        pass
+                                    Small:
+                                        text = "2 minutes ago"
+                                        cls = "text-muted"
+                                A:
+                                    cls = "dropdown-item small py-2"
+                                    href = "#"
+                                    I:
+                                        cls = "bi bi-cart-check text-success me-2"
+                                        tail = "New order received"
+                                    Br:
+                                        pass
+                                    Small:
+                                        text = "1 hour ago"
+                                        cls = "text-muted"
+                                A:
+                                    cls = "dropdown-item small py-2"
+                                    href = "#"
+                                    I:
+                                        cls = "bi bi-exclamation-triangle text-warning me-2"
+                                        tail = "Server load is high"
+                                    Br:
+                                        pass
+                                    Small:
+                                        text = "3 hours ago"
+                                        cls = "text-muted"
+                                Div:
+                                    cls = "dropdown-divider"
+                                A:
+                                    text = "View all"
+                                    cls = "dropdown-item text-center small"
+                                    href = "#"
+                        #  Profile Dropdown
+                        Div:
+                            cls = "dropdown"
+                            Button:
+                                cls = "btn btn-link text-dark d-flex align-items-center gap-2 p-1 text-decoration-none"
+                                attrs = {'data-bs-toggle': 'dropdown'}
+                                Img:
+                                    src = "https://via.placeholder.com/32"
+                                    cls = "rounded-circle"
+                                    alt = "Avatar"
+                                    width = "32"
+                                    height = "32"
+                                Span:
+                                    text = "John Doe"
+                                    cls = "d-none d-sm-inline fw-semibold small"
+                                I:
+                                    cls = "bi bi-chevron-down small"
+                            Ul:
+                                cls = "dropdown-menu dropdown-menu-end shadow"
+                                Li:
+                                    A:
+                                        cls = "dropdown-item"
+                                        href = "#"
+                                        I:
+                                            cls = "bi bi-person me-2"
+                                            tail = "Profile"
+                                Li:
+                                    A:
+                                        cls = "dropdown-item"
+                                        href = "#"
+                                        I:
+                                            cls = "bi bi-gear me-2"
+                                            tail = "Settings"
+                                Li:
+                                    Hr:
+                                        cls = "dropdown-divider"
+                                Li:
+                                    A:
+                                        cls = "dropdown-item text-danger"
+                                        href = "#"
+                                        I:
+                                            cls = "bi bi-box-arrow-right me-2"
+                                            tail = "Logout"
+            #  Page Content
+            Main:
+                cls = "p-3 p-lg-4"
+                #  Page Heading
+                Div:
+                    cls = "d-flex flex-wrap justify-content-between align-items-center mb-4"
+                    Div:
+                        H4:
+                            text = "Dashboard"
+                            cls = "mb-1 fw-bold"
+                        P:
+                            text = "Welcome back, here's what's happening today."
+                            cls = "text-muted small mb-0"
+                    Div:
+                        Button:
+                            cls = "btn btn-primary btn-sm"
+                            I:
+                                cls = "bi bi-download me-1"
+                                tail = "Export"
+                #  ===== Stat Cards =====
+                Div:
+                    cls = "row g-3 mb-4"
+                    #  Revenue
+                    Div:
+                        cls = "col-sm-6 col-xl-3"
+                        Div:
+                            cls = "card card-stat shadow-sm border-left-primary"
+                            style = "border-left-color: var(--bs-primary) !important;"
+                            Div:
+                                cls = "card-body"
+                                Div:
+                                    cls = "d-flex justify-content-between align-items-center"
+                                    Div:
+                                        P:
+                                            text = "Total Revenue"
+                                            cls = "text-muted small mb-1"
+                                        H5:
+                                            text = "$54,239"
+                                            cls = "fw-bold mb-0"
+                                    Div:
+                                        cls = "stat-icon bg-primary bg-opacity-10 text-primary"
+                                        I:
+                                            cls = "bi bi-currency-dollar"
+                                Div:
+                                    cls = "mt-2"
+                                    Span:
+                                        cls = "badge bg-opacity-10 bg-success text-success small"
+                                        I:
+                                            cls = "bi bi-arrow-up"
+                                            tail = "12.5%"
+                                    Span:
+                                        text = "vs last month"
+                                        cls = "text-muted small ms-1"
+                    #  Orders
+                    Div:
+                        cls = "col-sm-6 col-xl-3"
+                        Div:
+                            cls = "card card-stat shadow-sm"
+                            style = "border-left: 4px solid var(--bs-success) !important;"
+                            Div:
+                                cls = "card-body"
+                                Div:
+                                    cls = "d-flex justify-content-between align-items-center"
+                                    Div:
+                                        P:
+                                            text = "Orders"
+                                            cls = "text-muted small mb-1"
+                                        H5:
+                                            text = "1,248"
+                                            cls = "fw-bold mb-0"
+                                    Div:
+                                        cls = "stat-icon bg-success bg-opacity-10 text-success"
+                                        I:
+                                            cls = "bi bi-bag-check"
+                                Div:
+                                    cls = "mt-2"
+                                    Span:
+                                        cls = "badge bg-opacity-10 bg-success text-success small"
+                                        I:
+                                            cls = "bi bi-arrow-up"
+                                            tail = "8.2%"
+                                    Span:
+                                        text = "vs last month"
+                                        cls = "text-muted small ms-1"
+                    #  Customers
+                    Div:
+                        cls = "col-sm-6 col-xl-3"
+                        Div:
+                            cls = "card card-stat shadow-sm"
+                            style = "border-left: 4px solid var(--bs-warning) !important;"
+                            Div:
+                                cls = "card-body"
+                                Div:
+                                    cls = "d-flex justify-content-between align-items-center"
+                                    Div:
+                                        P:
+                                            text = "Customers"
+                                            cls = "text-muted small mb-1"
+                                        H5:
+                                            text = "3,672"
+                                            cls = "fw-bold mb-0"
+                                    Div:
+                                        cls = "stat-icon bg-warning bg-opacity-10 text-warning"
+                                        I:
+                                            cls = "bi bi-people"
+                                Div:
+                                    cls = "mt-2"
+                                    Span:
+                                        cls = "badge bg-opacity-10 bg-danger text-danger small"
+                                        I:
+                                            cls = "bi bi-arrow-down"
+                                            tail = "2.1%"
+                                    Span:
+                                        text = "vs last month"
+                                        cls = "text-muted small ms-1"
+                    #  Growth
+                    Div:
+                        cls = "col-sm-6 col-xl-3"
+                        Div:
+                            cls = "card card-stat shadow-sm"
+                            style = "border-left: 4px solid var(--bs-info) !important;"
+                            Div:
+                                cls = "card-body"
+                                Div:
+                                    cls = "d-flex justify-content-between align-items-center"
+                                    Div:
+                                        P:
+                                            text = "Growth Rate"
+                                            cls = "text-muted small mb-1"
+                                        H5:
+                                            text = "18.7%"
+                                            cls = "fw-bold mb-0"
+                                    Div:
+                                        cls = "stat-icon bg-info bg-opacity-10 text-info"
+                                        I:
+                                            cls = "bi bi-graph-up-arrow"
+                                Div:
+                                    cls = "mt-2"
+                                    Span:
+                                        cls = "badge bg-opacity-10 bg-success text-success small"
+                                        I:
+                                            cls = "bi bi-arrow-up"
+                                            tail = "4.3%"
+                                    Span:
+                                        text = "vs last month"
+                                        cls = "text-muted small ms-1"
+                #  ===== Charts / Tables Row =====
+                Div:
+                    cls = "row g-3 mb-4"
+                    #  Chart placeholder (left)
+                    Div:
+                        cls = "col-lg-8"
+                        Div:
+                            cls = "card shadow-sm border-0"
+                            Div:
+                                cls = "card-header bg-white d-flex justify-content-between align-items-center py-3"
+                                H6:
+                                    text = "Revenue Overview"
+                                    cls = "mb-0 fw-bold"
+                                Select:
+                                    cls = "form-select form-select-sm w-auto"
+                                    Option:
+                                        text = "Last 7 days"
+                                    Option:
+                                        text = "Last 30 days"
+                                        selected = "selected"
+                                    Option:
+                                        text = "Last 90 days"
+                                    Option:
+                                        text = "This year"
+                            Div:
+                                cls = "card-body"
+                                #  Replace with Chart.js or any chart library
+                                Div:
+                                    cls = "d-flex align-items-end gap-1"
+                                    style = "height:260px;"
+                                    Div:
+                                        cls = "flex-fill bg-primary bg-opacity-10 rounded-top position-relative"
+                                        style = "height:40%"
+                                        Small:
+                                            text = "$2k"
+                                            cls = "position-absolute bottom-0 start-50 translate-middle-x mb-1 small text-muted"
+                                    Div:
+                                        cls = "flex-fill bg-primary bg-opacity-25 rounded-top"
+                                        style = "height:55%"
+                                    Div:
+                                        cls = "flex-fill bg-primary bg-opacity-50 rounded-top"
+                                        style = "height:45%"
+                                    Div:
+                                        cls = "flex-fill bg-primary bg-opacity-75 rounded-top"
+                                        style = "height:65%"
+                                    Div:
+                                        cls = "flex-fill bg-primary rounded-top"
+                                        style = "height:80%"
+                                    Div:
+                                        cls = "flex-fill bg-primary bg-opacity-75 rounded-top"
+                                        style = "height:70%"
+                                    Div:
+                                        cls = "flex-fill bg-primary bg-opacity-50 rounded-top"
+                                        style = "height:60%"
+                                    Div:
+                                        cls = "flex-fill bg-primary bg-opacity-25 rounded-top"
+                                        style = "height:50%"
+                                    Div:
+                                        cls = "flex-fill bg-primary bg-opacity-50 rounded-top"
+                                        style = "height:75%"
+                                    Div:
+                                        cls = "flex-fill bg-primary bg-opacity-75 rounded-top"
+                                        style = "height:85%"
+                                    Div:
+                                        cls = "flex-fill bg-primary rounded-top"
+                                        style = "height:95%"
+                                    Div:
+                                        cls = "flex-fill bg-primary bg-opacity-75 rounded-top"
+                                        style = "height:90%"
+                                Div:
+                                    cls = "d-flex justify-content-between mt-2"
+                                    Small:
+                                        text = "Mon"
+                                        cls = "text-muted"
+                                    Small:
+                                        text = "Tue"
+                                        cls = "text-muted"
+                                    Small:
+                                        text = "Wed"
+                                        cls = "text-muted"
+                                    Small:
+                                        text = "Thu"
+                                        cls = "text-muted"
+                                    Small:
+                                        text = "Fri"
+                                        cls = "text-muted"
+                                    Small:
+                                        text = "Sat"
+                                        cls = "text-muted"
+                                    Small:
+                                        text = "Sun"
+                                        cls = "text-muted"
+                    #  Recent Activity (right)
+                    Div:
+                        cls = "col-lg-4"
+                        Div:
+                            cls = "card shadow-sm border-0"
+                            Div:
+                                cls = "card-header bg-white py-3"
+                                H6:
+                                    text = "Recent Activity"
+                                    cls = "mb-0 fw-bold"
+                            Div:
+                                cls = "card-body p-0"
+                                Ul:
+                                    cls = "list-group list-group-flush"
+                                    Li:
+                                        cls = "list-group-item d-flex align-items-start gap-3 py-3"
+                                        Span:
+                                            cls = "badge bg-primary bg-opacity-10 text-primary rounded-circle p-2"
+                                            I:
+                                                cls = "bi bi-person-plus"
+                                        Div:
+                                            P:
+                                                text = "New user registered"
+                                                cls = "mb-0 small fw-semibold"
+                                            Small:
+                                                text = "Jane Cooper — 2 min ago"
+                                                cls = "text-muted"
+                                    Li:
+                                        cls = "list-group-item d-flex align-items-start gap-3 py-3"
+                                        Span:
+                                            cls = "badge bg-success bg-opacity-10 text-success rounded-circle p-2"
+                                            I:
+                                                cls = "bi bi-cart-check"
+                                        Div:
+                                            P:
+                                                text = "Order #10245 completed"
+                                                cls = "mb-0 small fw-semibold"
+                                            Small:
+                                                text = "$349.00 — 15 min ago"
+                                                cls = "text-muted"
+                                    Li:
+                                        cls = "list-group-item d-flex align-items-start gap-3 py-3"
+                                        Span:
+                                            cls = "badge bg-warning bg-opacity-10 text-warning rounded-circle p-2"
+                                            I:
+                                                cls = "bi bi-exclamation-triangle"
+                                        Div:
+                                            P:
+                                                text = "Server load warning"
+                                                cls = "mb-0 small fw-semibold"
+                                            Small:
+                                                text = "CPU at 89% — 1 hr ago"
+                                                cls = "text-muted"
+                                    Li:
+                                        cls = "list-group-item d-flex align-items-start gap-3 py-3"
+                                        Span:
+                                            cls = "badge bg-info bg-opacity-10 text-info rounded-circle p-2"
+                                            I:
+                                                cls = "bi bi-chat-dots"
+                                        Div:
+                                            P:
+                                                text = "New comment on post"
+                                                cls = "mb-0 small fw-semibold"
+                                            Small:
+                                                text = "3 comments — 2 hrs ago"
+                                                cls = "text-muted"
+                                    Li:
+                                        cls = "list-group-item d-flex align-items-start gap-3 py-3"
+                                        Span:
+                                            cls = "badge bg-danger bg-opacity-10 text-danger rounded-circle p-2"
+                                            I:
+                                                cls = "bi bi-person-x"
+                                        Div:
+                                            P:
+                                                text = "User account suspended"
+                                                cls = "mb-0 small fw-semibold"
+                                            Small:
+                                                text = "@user123 — 5 hrs ago"
+                                                cls = "text-muted"
+                #  ===== Table Row =====
+                Div:
+                    cls = "row g-3"
+                    #  Orders Table
+                    Div:
+                        cls = "col-lg-8"
+                        Div:
+                            cls = "card shadow-sm border-0"
+                            Div:
+                                cls = "card-header bg-white d-flex justify-content-between align-items-center py-3"
+                                H6:
+                                    text = "Recent Orders"
+                                    cls = "mb-0 fw-bold"
+                                A:
+                                    text = "View All"
+                                    href = "#"
+                                    cls = "btn btn-sm btn-outline-primary"
+                            Div:
+                                cls = "card-body p-0"
+                                Div:
+                                    cls = "table-responsive"
+                                    Table:
+                                        cls = "table table-hover align-middle mb-0"
+                                        THead:
+                                            cls = "table-light"
+                                            Tr:
+                                                Th:
+                                                    text = "Order"
+                                                    cls = "ps-3"
+                                                Th:
+                                                    text = "Customer"
+                                                Th:
+                                                    text = "Product"
+                                                Th:
+                                                    text = "Status"
+                                                Th:
+                                                    text = "Amount"
+                                                Th:
+                                                    text = "Date"
+                                                    cls = "text-end pe-3"
+                                        TBody:
+                                            Tr:
+                                                Td:
+                                                    text = "#10245"
+                                                    cls = "ps-3 fw-semibold"
+                                                Td:
+                                                    Div:
+                                                        cls = "d-flex align-items-center gap-2 table-avatar"
+                                                        Img:
+                                                            src = "https://via.placeholder.com/32/6f42c1/fff?text=AS"
+                                                            cls = "rounded-circle"
+                                                            alt = ""
+                                                        Span:
+                                                            text = "Alice Smith"
+                                                Td:
+                                                    text = "Pro Plan (Annual)"
+                                                Td:
+                                                    Span:
+                                                        text = "Completed"
+                                                        cls = "badge bg-success bg-opacity-10 text-success"
+                                                Td:
+                                                    text = "$499.00"
+                                                    cls = "fw-semibold"
+                                                Td:
+                                                    text = "Jun 1, 2025"
+                                                    cls = "text-end pe-3 text-muted small"
+                                            Tr:
+                                                Td:
+                                                    text = "#10244"
+                                                    cls = "ps-3 fw-semibold"
+                                                Td:
+                                                    Div:
+                                                        cls = "d-flex align-items-center gap-2 table-avatar"
+                                                        Img:
+                                                            src = "https://via.placeholder.com/32/0d6efd/fff?text=BJ"
+                                                            cls = "rounded-circle"
+                                                            alt = ""
+                                                        Span:
+                                                            text = "Bob Johnson"
+                                                Td:
+                                                    text = "Starter Plan"
+                                                Td:
+                                                    Span:
+                                                        text = "Pending"
+                                                        cls = "badge bg-warning bg-opacity-10 text-warning"
+                                                Td:
+                                                    text = "$49.00"
+                                                    cls = "fw-semibold"
+                                                Td:
+                                                    text = "Jun 1, 2025"
+                                                    cls = "text-end pe-3 text-muted small"
+                                            Tr:
+                                                Td:
+                                                    text = "#10243"
+                                                    cls = "ps-3 fw-semibold"
+                                                Td:
+                                                    Div:
+                                                        cls = "d-flex align-items-center gap-2 table-avatar"
+                                                        Img:
+                                                            src = "https://via.placeholder.com/32/198754/fff?text=CM"
+                                                            cls = "rounded-circle"
+                                                            alt = ""
+                                                        Span:
+                                                            text = "Carol Martinez"
+                                                Td:
+                                                    text = "Business Plan"
+                                                Td:
+                                                    Span:
+                                                        text = "Completed"
+                                                        cls = "badge bg-success bg-opacity-10 text-success"
+                                                Td:
+                                                    text = "$199.00"
+                                                    cls = "fw-semibold"
+                                                Td:
+                                                    text = "May 31, 2025"
+                                                    cls = "text-end pe-3 text-muted small"
+                                            Tr:
+                                                Td:
+                                                    text = "#10242"
+                                                    cls = "ps-3 fw-semibold"
+                                                Td:
+                                                    Div:
+                                                        cls = "d-flex align-items-center gap-2 table-avatar"
+                                                        Img:
+                                                            src = "https://via.placeholder.com/32/dc3545/fff?text=DL"
+                                                            cls = "rounded-circle"
+                                                            alt = ""
+                                                        Span:
+                                                            text = "Dan Lee"
+                                                Td:
+                                                    text = "Enterprise Plan"
+                                                Td:
+                                                    Span:
+                                                        text = "Refunded"
+                                                        cls = "badge bg-danger bg-opacity-10 text-danger"
+                                                Td:
+                                                    text = "$999.00"
+                                                    cls = "fw-semibold"
+                                                Td:
+                                                    text = "May 30, 2025"
+                                                    cls = "text-end pe-3 text-muted small"
+                                            Tr:
+                                                Td:
+                                                    text = "#10241"
+                                                    cls = "ps-3 fw-semibold"
+                                                Td:
+                                                    Div:
+                                                        cls = "d-flex align-items-center gap-2 table-avatar"
+                                                        Img:
+                                                            src = "https://via.placeholder.com/32/20c997/fff?text=EW"
+                                                            cls = "rounded-circle"
+                                                            alt = ""
+                                                        Span:
+                                                            text = "Eve Williams"
+                                                Td:
+                                                    text = "Pro Plan (Monthly)"
+                                                Td:
+                                                    Span:
+                                                        text = "Processing"
+                                                        cls = "badge bg-info bg-opacity-10 text-info"
+                                                Td:
+                                                    text = "$29.00"
+                                                    cls = "fw-semibold"
+                                                Td:
+                                                    text = "May 30, 2025"
+                                                    cls = "text-end pe-3 text-muted small"
+                            Div:
+                                cls = "card-footer bg-white d-flex justify-content-between align-items-center py-2"
+                                Small:
+                                    text = "Showing 5 of 128 orders"
+                                    cls = "text-muted"
+                                Nav:
+                                    Ul:
+                                        cls = "pagination pagination-sm mb-0"
+                                        Li:
+                                            cls = "page-item disabled"
+                                            A:
+                                                text = "Prev"
+                                                cls = "page-link"
+                                                href = "#"
+                                        Li:
+                                            cls = "page-item active"
+                                            A:
+                                                text = "1"
+                                                cls = "page-link"
+                                                href = "#"
+                                        Li:
+                                            cls = "page-item"
+                                            A:
+                                                text = "2"
+                                                cls = "page-link"
+                                                href = "#"
+                                        Li:
+                                            cls = "page-item"
+                                            A:
+                                                text = "3"
+                                                cls = "page-link"
+                                                href = "#"
+                                        Li:
+                                            cls = "page-item"
+                                            A:
+                                                text = "Next"
+                                                cls = "page-link"
+                                                href = "#"
+                    #  Top Products / Quick Info
+                    Div:
+                        cls = "col-lg-4"
+                        Div:
+                            cls = "card shadow-sm border-0 mb-3"
+                            Div:
+                                cls = "card-header bg-white py-3"
+                                H6:
+                                    text = "Top Products"
+                                    cls = "mb-0 fw-bold"
+                            Div:
+                                cls = "card-body p-0"
+                                Ul:
+                                    cls = "list-group list-group-flush"
+                                    Li:
+                                        cls = "list-group-item d-flex justify-content-between align-items-center py-3"
+                                        Div:
+                                            P:
+                                                text = "Enterprise Plan"
+                                                cls = "mb-0 fw-semibold small"
+                                            Small:
+                                                text = "142 sales"
+                                                cls = "text-muted"
+                                        Span:
+                                            text = "$141,858"
+                                            cls = "fw-bold"
+                                    Li:
+                                        cls = "list-group-item d-flex justify-content-between align-items-center py-3"
+                                        Div:
+                                            P:
+                                                text = "Pro Plan (Annual)"
+                                                cls = "mb-0 fw-semibold small"
+                                            Small:
+                                                text = "389 sales"
+                                                cls = "text-muted"
+                                        Span:
+                                            text = "$194,111"
+                                            cls = "fw-bold"
+                                    Li:
+                                        cls = "list-group-item d-flex justify-content-between align-items-center py-3"
+                                        Div:
+                                            P:
+                                                text = "Business Plan"
+                                                cls = "mb-0 fw-semibold small"
+                                            Small:
+                                                text = "256 sales"
+                                                cls = "text-muted"
+                                        Span:
+                                            text = "$50,944"
+                                            cls = "fw-bold"
+                                    Li:
+                                        cls = "list-group-item d-flex justify-content-between align-items-center py-3"
+                                        Div:
+                                            P:
+                                                text = "Starter Plan"
+                                                cls = "mb-0 fw-semibold small"
+                                            Small:
+                                                text = "721 sales"
+                                                cls = "text-muted"
+                                        Span:
+                                            text = "$35,329"
+                                            cls = "fw-bold"
+                        #  Quick Actions
+                        Div:
+                            cls = "card shadow-sm border-0"
+                            Div:
+                                cls = "card-header bg-white py-3"
+                                H6:
+                                    text = "Quick Actions"
+                                    cls = "mb-0 fw-bold"
+                            Div:
+                                cls = "card-body d-grid gap-2"
+                                Button:
+                                    cls = "btn btn-primary btn-sm text-start"
+                                    I:
+                                        cls = "bi bi-plus-circle me-2"
+                                        tail = "Add New Product"
+                                Button:
+                                    cls = "btn btn-outline-secondary btn-sm text-start"
+                                    I:
+                                        cls = "bi bi-person-plus me-2"
+                                        tail = "Add New User"
+                                Button:
+                                    cls = "btn btn-outline-secondary btn-sm text-start"
+                                    I:
+                                        cls = "bi bi-file-earmark-text me-2"
+                                        tail = "Generate Report"
+                                Button:
+                                    cls = "btn btn-outline-secondary btn-sm text-start"
+                                    I:
+                                        cls = "bi bi-envelope me-2"
+                                        tail = "Send Newsletter"
+                #  ===== Footer =====
+                Footer:
+                    text = "© 2025 AdminPanel. All rights reserved."
+                    cls = "text-center text-muted py-4 mt-3 small"
+        #  Bootstrap 5 JS Bundle
+        Script:
+            src = "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+        Script:
+            text = """// ---- Sidebar toggle logic ----
+    const sidebar       = document.getElementById('sidebar');
+    const overlay       = document.getElementById('sidebarOverlay');
+    const toggleBtn     = document.getElementById('sidebarToggle');
+    const closeBtn      = document.getElementById('sidebarClose');
+
+    function openSidebar()  { sidebar.classList.add('show'); overlay.classList.add('show'); }
+    function closeSidebar() { sidebar.classList.remove('show'); overlay.classList.remove('show'); }
+
+    toggleBtn?.addEventListener('click', openSidebar);
+    closeBtn?.addEventListener('click', closeSidebar);
+    overlay?.addEventListener('click', closeSidebar);"""
+

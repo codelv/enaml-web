@@ -103,33 +103,12 @@ class Tag(ToolkitObject):
     #: Custom attributes not explicitly defined
     attrs = d_(Typed(dict)).tag(attr=False)
 
-    #: JS onclick definition
-    onclick = d_(Str()).tag(attr=False)
-
     #: Used to tell js to send click events back to the server
     clickable = d_(Coerced(bool)).tag(attr=False)
 
     #: Used to tell js to send drag events back to the server and sets the
     #: draggable attribute. Must be used with ondragstart.
     draggable = d_(Coerced(bool)).tag(attr=False)
-
-    #: JS ondragstart definition
-    ondragstart = d_(Str()).tag(attr=False)
-
-    #: JS ondragover definition
-    ondragover = d_(Str()).tag(attr=False)
-
-    #: JS ondragend definition
-    ondragend = d_(Str()).tag(attr=False)
-
-    #: JS ondragenter definition
-    ondragenter = d_(Str()).tag(attr=False)
-
-    #: JS ondragleave definition
-    ondragleave = d_(Str()).tag(attr=False)
-
-    #: JS ondrop definition
-    ondrop = d_(Str()).tag(attr=False)
 
     #: Event triggered on click
     clicked = d_(Event())
@@ -163,13 +142,6 @@ class Tag(ToolkitObject):
         "attrs",
         "clickable",
         "draggable",
-        "onclick",
-        "ondragstart",
-        "ondragover",
-        "ondragend",
-        "ondragenter",
-        "ondragleave",
-        "ondrop",
     )
     def _update_proxy(self, change: ChangeDict):
         """Update the proxy widget when the Widget data changes.

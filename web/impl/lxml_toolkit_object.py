@@ -97,20 +97,6 @@ class WebComponent(ProxyTag):
             set_attr("clickable", "true")
         if d.draggable:
             set_attr("draggable", "true")
-        if v := d.onclick:
-            set_attr("onclick", v)
-        if v := d.ondragstart:
-            set_attr("ondragstart", v)
-        if v := d.ondragover:
-            set_attr("ondragover", v)
-        if v := d.ondragend:
-            set_attr("ondragend", v)
-        if v := d.ondragenter:
-            set_attr("ondragenter", v)
-        if v := d.ondragleave:
-            set_attr("ondragleave", v)
-        if v := d.ondrop:
-            set_attr("ondrop", v)
         if attrs := d.attrs:
             for k, v in attrs.items():
                 set_attr(k, v)

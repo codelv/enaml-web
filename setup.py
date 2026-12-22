@@ -15,7 +15,7 @@ speedups_module = Extension(
 
 setup(
     name='enaml-web',
-    version='0.12.3',
+    version='0.13.0',
     author='CodeLV',
     author_email='frmdstryr@gmail.com',
     url='https://github.com/codelv/enaml-web',
@@ -29,6 +29,9 @@ setup(
     optional_requires=[
         'Pygments', 'Markdown', 'nbconvert',  # extra components
     ],
+    entry_points = {
+        'console_scripts': ['enaml-web-convert=web.convert:main'],
+    },
     ext_modules=[speedups_module],
     packages=find_packages(),
 )

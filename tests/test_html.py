@@ -116,13 +116,6 @@ def test_html(app, tag, attr, query):
         ("A", "attrs", {"data-x": "a"}, {"data-x": "b"}, '//a[@data-x="b"]'),
         ("Button", "clickable", False, True, '//button[@clickable="true"]'),
         ("Button", "draggable", True, False, '//button[@draggable="false"]'),
-        ("A", "onclick", '"a"', "b", '//a[@onclick="b"]'),
-        ("A", "ondragstart", '"a"', "b", '//a[@ondragstart="b"]'),
-        ("A", "ondragover", '"a"', "b", '//a[@ondragover="b"]'),
-        ("A", "ondragend", '"a"', "b", '//a[@ondragend="b"]'),
-        ("A", "ondragenter", '"a"', "b", '//a[@ondragenter="b"]'),
-        ("A", "ondragleave", '"a"', "b", '//a[@ondragleave="b"]'),
-        ("A", "ondrop", '"a"', "b", '//a[@ondrop="b"]'),
         (
             "A",
             "attrs",

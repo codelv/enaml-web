@@ -1,7 +1,11 @@
 import os
 import pytest
 import enaml
-from jinja2 import Template
+
+try:
+    from jinja2 import Template
+except ImportError as e:
+    pytest.skip(f"jinja2 is not available {e}", allow_module_level=True)
 
 TEMPLATE_DIR = os.path.dirname(__file__)
 

@@ -1,3 +1,6 @@
+# 0.13.0
+- **BREAKING** remove `onclick`, `ondragstart`, `ondragover`, `ongdragend`, `ondragenter`, `ondragleave`, and `ondrop`. Replace them with either js or add them into `attrs`.
+
 # 0.12.3
 - Make attrs use Typed(dict) to avoid creating an empty dict for each node
 - Make attrs remove old keys when attrs changes
