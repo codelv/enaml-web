@@ -36,7 +36,11 @@ class CodeComponent(RawComponent, ProxyCode):
 
     def set_source(self, source: SourceType):
         if isinstance(source, str):
-            source = highlight(source, lexer=self.lexer, formatter=self.formatter)
+            lexer = self.lexer
+            assert lexer
+            formatter = self.formatter
+            assert formatter
+            source = highlight(source, lexer=lexer, formatter=formatter)
         super().set_source(source)
 
     def set_language(self, language: str):

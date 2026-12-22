@@ -22,17 +22,17 @@ def is_writable_member(Node: type[html.Tag], attr: str) -> bool:
     return False
 
 
-def is_empty_element(elem: etree.Element) -> bool:
+def is_empty_element(elem: etree.Element_) -> bool:
     """Whether an element is blank and requires a pass statement"""
     return not elem.text and not elem.tail and not elem.attrib and len(elem) == 0
 
 
-def generate_source(doc: etree.Element, name: str = "Page", indent: int = 4):
+def generate_source(doc: etree.Element_, name: str = "Page", indent: int = 4):
     nodes_by_tag = {Node().tag: Node for Node in html.Tag.__subclasses__()}
     tags_needed = {
         f"{node.tag}"
         for node in doc.iter()
-        if isinstance(node, etree.Element)
+        if isinstance(node, etree.Element)  # type: ignore
         if not isinstance(node, etree._Comment)
     }
 

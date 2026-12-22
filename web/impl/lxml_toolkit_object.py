@@ -159,13 +159,15 @@ class WebComponent(ProxyTag):
         w = self.widget
         if w is None:
             return
-
+        elem = child.widget
+        if elem is None:
+            return
         # Use insert to put in the correct spot
         d = self.declaration
         assert d is not None
         assert child.declaration is not None
         i = d._child_index(child.declaration)
-        w.insert(i, child.widget)
+        w.insert(i, elem)
 
     def child_moved(self, child: WebComponent) -> bool:
         """Handle the child moved event from the declaration.
@@ -177,17 +179,20 @@ class WebComponent(ProxyTag):
         w = self.widget
         if w is None:
             return False
+        elem = child.widget
+        if elem is None:
+            return False
         # Determine the new index
         d = self.declaration
         assert d is not None
         assert child.declaration is not None
         i = d._child_index(child.declaration)
-        j = w.index(child.widget)
+        j = w.index(elem)
         if j == i:
             return False  # Already in the correct spot
         # Delete and re-insert at correct position
         del w[j]
-        w.insert(i, child.widget)
+        w.insert(i, elem)
         return True
 
     def child_removed(self, child: WebComponent):
@@ -198,7 +203,7 @@ class WebComponent(ProxyTag):
 
         """
         w = self.widget
-        if w is not None:
+        if w is not None and child.widget is not None:
             w.remove(child.widget)
 
     # -------------------------------------------------------------------------
@@ -208,7 +213,9 @@ class WebComponent(ProxyTag):
         self, method: str = "html", encoding: str = "unicode", **kwargs
     ) -> Union[str, bytes]:
         """Render the widget tree into a string"""
-        return tostring(self.widget, method=method, encoding=encoding, **kwargs)
+        widget = self.widget
+        assert widget is not None
+        return tostring(widget, method=method, encoding=encoding, **kwargs)
 
     def xpath(self, query: str, **kwargs) -> Generator[WebComponent, None, None]:
         """Get the node(s) matching the query"""
@@ -220,7 +227,9 @@ class WebComponent(ProxyTag):
             return None
         if root := self.root:
             lookup = root.cache.get
+            assert isinstance(nodes, list)
             for node in nodes:
+                assert isinstance(node, _Element)
                 if obj := lookup(node.get("id")):
                     yield obj
 
@@ -280,13 +289,13 @@ class WebComponent(ProxyTag):
             # Attrs changed
             for k in oldattrs:
                 if k not in attrs:
-                    w.attrib.pop(k, None)
+                    w.attrib.pop(k, "")
             for k, v in attrs.items():
                 w.set(k, v)
         elif not attrs and oldattrs:
             # All attrs removed
             for k in oldattrs:
-                w.attrib.pop(k, None)
+                w.attrib.pop(k, "")
         elif attrs and not oldattrs:
             # Only new attrs
             for k, v in attrs.items():
@@ -313,7 +322,7 @@ class WebComponent(ProxyTag):
         if value is True:
             w.set(name, name)
         elif value is False:
-            w.attrib.pop(name, None)
+            w.attrib.pop(name, "")
         else:
             w.set(name, f"{value}")
 
