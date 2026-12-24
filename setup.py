@@ -26,9 +26,6 @@ setup(
     requires=['enaml'],
     python_requires='>=3.9',
     install_requires=['enaml >= 0.15.0', 'lxml>=3.4.0'],
-    optional_requires=[
-        'Pygments', 'Markdown', 'nbconvert',  # extra components
-    ],
     entry_points = {
         'console_scripts': ['enaml-web-convert=web.convert:main'],
     },
