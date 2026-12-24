@@ -9,10 +9,14 @@ The full license is in the file LICENSE.text, distributed with this software.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from lxml import etree
 from lxml.html import parse
 from web.components import html
+
+# Escape
+escape = json.dumps
 
 
 def is_writable_member(Node: type[html.Tag], attr: str) -> bool:
@@ -85,7 +89,7 @@ def generate_source(doc: etree.Element_, name: str = "Page", indent: int = 4):
                 if "\n" in text:
                     yield f'{prefix}text = """{text}"""'
                 else:
-                    yield f'{prefix}text = "{text}"'
+                    yield f"{prefix}text = {escape(text)}"
 
             attrs = {}
             for k, v in elem.attrib.items():
@@ -102,7 +106,7 @@ def generate_source(doc: etree.Element_, name: str = "Page", indent: int = 4):
                 if "\n" in tail:
                     yield f'{prefix}tail = """{tail}"""'
                 else:
-                    yield f'{prefix}tail = "{tail}"'
+                    yield f"{prefix}tail = {escape(tail)}"
 
         elif event == "end":
             col -= indent
